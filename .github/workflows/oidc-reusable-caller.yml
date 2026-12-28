@@ -1,0 +1,20 @@
+name: M56 reusable OIDC caller
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/oidc-reusable-caller.yml
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  reusable-probe:
+    permissions:
+      contents: read
+      id-token: write
+    uses: 0xmoosehax/skills/.github/workflows/oidc-reusable-callee.yml@main
